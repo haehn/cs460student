@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+x<!DOCTYPE html>
 <html lang="en">
   <head>
     <title>three.js webgl - decal splatter</title>
@@ -36,12 +36,21 @@
       import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 
+
+      //ANAGLYPH
+      import { AnaglyphEffect } from 'three/addons/effects/AnaglyphEffect.js';
+
+
+
       const container = document.getElementById( 'container' );
 
       let renderer, scene, camera, stats;
       let mesh;
       let raycaster;
       let line;
+
+      let effect;
+
 
       const intersection = {
         intersects: false,
@@ -96,6 +105,14 @@
         renderer.setPixelRatio( window.devicePixelRatio );
         renderer.setSize( window.innerWidth, window.innerHeight );
         container.appendChild( renderer.domElement );
+
+
+        // ANAGLYPH
+        effect = new AnaglyphEffect( renderer );
+        effect.setSize( window.innerWidth, window.innerHeight );
+        effect.planeDistance = 5;
+        //
+
 
         stats = new Stats();
         container.appendChild( stats.dom );
@@ -297,7 +314,9 @@
 
         requestAnimationFrame( animate );
 
-        renderer.render( scene, camera );
+        // renderer.render( scene, camera );
+
+        effect.render( scene, camera );
 
         stats.update();
 

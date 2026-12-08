@@ -1,0 +1,62 @@
+<html>
+  <head>
+
+
+  	<style>
+
+  		body {
+
+  			background: black;
+  		}
+
+  	</style>
+
+
+	<script type="text/javascript" 
+	src="https://get.goXTK.com/xtk_edge.js"></script>
+	<script type="text/javascript" src="https://get.goXTK.com/xtk_xdat.gui.js"></script>
+
+	<script>
+
+		window.onload = function() {
+
+
+			r = new X.renderer3D();
+			r.init();
+
+			c = new X.cube();
+
+			r.add(c);
+
+			r.render();
+
+
+			gui = new dat.GUI();
+
+			cube_ui = gui.addFolder('cube');
+
+			cube_ui.add(c, 'visible');
+
+			cube_ui.add(c, 'opacity', 0, 1);
+
+			cube_ui.addColor(c, 'color');
+
+			cube_ui.add(c.transform, 'rotateX');
+
+			cube_ui.open();
+
+
+		}
+
+	</script>
+
+  </head>
+
+
+  <body>
+
+
+  </body>
+
+
+</html>
